@@ -52,7 +52,7 @@ description: "Task list for Catálogo de Filmes"
 
 **Independent Test**: POST válido → 201 + Location; inválido → 400; duplicado (case-insensitive) → 409.
 
-- [ ] T017 [US1] Teste de integração dos cenários de cadastro em `tests/CatalogoFilmes.Tests/FilmesApiTests.cs`
+- [ ] T017 [US1] Teste de integração dos cenários de cadastro (incluindo `Disponivel` omitido → `true`, espaços nas pontas removidos e ano atual aceito) em `tests/CatalogoFilmes.Tests/FilmesApiTests.cs`
 - [ ] T018 [US1] Implementar `FilmeService.Criar` (valida via entidade, verifica duplicidade e grava sob `lock`) em `src/CatalogoFilmes.Application/Services/FilmeService.cs`
 - [ ] T019 [US1] Implementar `POST` em `src/CatalogoFilmes.API/Controllers/FilmesController.cs` retornando `CreatedAtAction`
 
@@ -72,7 +72,7 @@ description: "Task list for Catálogo de Filmes"
 
 **Independent Test**: PUT válido → 204; inexistente → 404; inválido → 400 sem alterar; duplicado com outro → 409; mesmo filme sem mudar título/diretor → 204.
 
-- [ ] T023 [US3] Testes de atualização em `tests/CatalogoFilmes.Tests/FilmesApiTests.cs`
+- [ ] T023 [US3] Testes de atualização (incluindo `Id` no corpo ignorado) em `tests/CatalogoFilmes.Tests/FilmesApiTests.cs`
 - [ ] T024 [US3] Implementar `FilmeService.Atualizar` (404 → validação → duplicidade ignorando o próprio Id → grava)
 - [ ] T025 [US3] Implementar `PUT /api/filmes/{id}` no controller retornando `NoContent`
 
