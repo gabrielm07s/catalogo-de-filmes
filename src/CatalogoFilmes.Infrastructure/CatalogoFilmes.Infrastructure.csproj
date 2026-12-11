@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\CatalogoFilmes.Domain\CatalogoFilmes.Domain.csproj" />
+  </ItemGroup>
+</Project>

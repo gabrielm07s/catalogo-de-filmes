@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CatalogoFilmes.Application\CatalogoFilmes.Application.csproj" />
+    <ProjectReference Include="..\CatalogoFilmes.Infrastructure\CatalogoFilmes.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

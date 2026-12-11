@@ -1,50 +1,86 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Catálogo de Filmes Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Código Simples (KISS / YAGNI)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- O código MUST ser o mais simples possível que atenda à especificação.
+- NÃO implementar funcionalidades fora do escopo da especificação (ex.: avaliações, usuários,
+  autenticação, paginação, filtros, interface gráfica).
+- NÃO adicionar abstrações, pacotes ou camadas que não tenham uso concreto na feature.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Razão**: o objetivo é um CRUD didático e verificável; complexidade extra dificulta a revisão.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Separação de Responsabilidades em Camadas (DDD simplificado)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+A solução MUST ser organizada em quatro projetos com dependências unidirecionais:
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+- **Domain**: entidade, regras de negócio e contrato do repositório. Não depende de nenhum outro projeto.
+- **Application**: serviços (casos de uso) e DTOs. Depende apenas de Domain.
+- **Infrastructure**: implementação concreta do repositório. Depende apenas de Domain.
+- **API**: controllers, configuração, OpenAPI e injeção de dependência. Depende de Application e
+  referencia Infrastructure somente para registrar a implementação no contêiner de DI.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Controllers NÃO contêm regra de negócio e NÃO acessam o repositório diretamente.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Razão**: isolar o domínio permite trocar a persistência sem alterar regras de negócio.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Repository Pattern
+
+- O acesso a dados MUST passar por uma interface de repositório definida no Domain
+  (`IFilmeRepository`).
+- A implementação MUST ficar em Infrastructure.
+- Nenhuma camada acima do Domain conhece a forma de armazenamento.
+
+### IV. Injeção de Dependência
+
+- Toda dependência entre classes MUST ser recebida via construtor e registrada no contêiner de DI
+  nativo do ASP.NET Core.
+- NÃO usar `new` para serviços ou repositórios fora do registro de DI.
+- O repositório em memória MUST ser Singleton para preservar os dados entre requisições, com
+  acesso protegido contra concorrência.
+
+### V. Validação de Regras de Negócio
+
+- Regras de negócio MUST ser verificadas antes de qualquer gravação.
+- Invariantes da entidade (campos obrigatórios, faixas de valores) ficam no Domain.
+- Regras que dependem do conjunto de dados (ex.: duplicidade) ficam no serviço de Application,
+  consultando o repositório.
+- Entrada inválida NUNCA é gravada.
+
+### VI. Padronização HTTP
+
+- Rotas seguem REST sob `/api/{recurso}`.
+- Códigos de resposta: 200 (consulta), 201 + `Location` (criação), 204 (atualização/exclusão),
+  400 (dados inválidos), 404 (inexistente), 409 (duplicidade).
+- Erros retornam corpo no formato `ProblemDetails` (RFC 9457).
+- A API expõe e recebe DTOs, nunca a entidade de domínio.
+
+### VII. Documentação
+
+- A API MUST publicar documento OpenAPI.
+- O README MUST conter instruções de build e execução.
+- Os artefatos do Spec Kit (constitution, spec, plan, tasks) são versionados junto ao código.
+
+## Restrições Técnicas
+
+- Plataforma: C#, .NET 10, ASP.NET Core Web API com Controllers.
+- Persistência: lista em memória (`List<Filme>`); dados podem ser perdidos ao reiniciar.
+- Proibido: banco de dados, Entity Framework, autenticação, interface gráfica.
+- Dependências externas: apenas as do SDK e o pacote OpenAPI oficial da Microsoft.
+
+## Fluxo de Desenvolvimento
+
+- Seguir o fluxo SDD: Constitution → Specify → Clarify → Plan → Tasks → Analyze → Implement.
+- Cada etapa gera um commit próprio, para que o histórico demonstre o processo.
+- Toda mudança de código MUST compilar (`dotnet build`) e passar nos testes antes do commit.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Esta constituição prevalece sobre qualquer outra prática do projeto.
+- Alterações exigem atualização deste arquivo, incremento de versão semântica e revisão dos
+  artefatos dependentes (spec, plan, tasks).
+- Toda revisão de código MUST verificar conformidade com os princípios acima; complexidade extra
+  precisa ser justificada no `plan.md` (seção Complexity Tracking).
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-10
