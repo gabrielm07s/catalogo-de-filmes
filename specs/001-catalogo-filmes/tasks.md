@@ -20,13 +20,13 @@ description: "Task list for Catálogo de Filmes"
 
 **Purpose**: solução, projetos e referências
 
-- [ ] T001 Criar `.gitignore` de .NET e a solução `CatalogoFilmes.slnx` na raiz
-- [ ] T002 [P] Criar projeto classlib `src/CatalogoFilmes.Domain` (net10.0, sem referências)
-- [ ] T003 [P] Criar projeto classlib `src/CatalogoFilmes.Application` referenciando Domain
-- [ ] T004 [P] Criar projeto classlib `src/CatalogoFilmes.Infrastructure` referenciando Domain
-- [ ] T005 Criar projeto webapi `src/CatalogoFilmes.API` (Controllers) referenciando Application e Infrastructure, com `Microsoft.AspNetCore.OpenApi` e `Properties/launchSettings.json` na porta 5080
-- [ ] T006 Criar projeto de testes `tests/CatalogoFilmes.Tests` (xUnit + `Microsoft.AspNetCore.Mvc.Testing`) referenciando a API
-- [ ] T007 Adicionar todos os projetos à solução e confirmar `dotnet build`
+- [x] T001 Criar `.gitignore` de .NET e a solução `CatalogoFilmes.slnx` na raiz
+- [x] T002 [P] Criar projeto classlib `src/CatalogoFilmes.Domain` (net10.0, sem referências)
+- [x] T003 [P] Criar projeto classlib `src/CatalogoFilmes.Application` referenciando Domain
+- [x] T004 [P] Criar projeto classlib `src/CatalogoFilmes.Infrastructure` referenciando Domain
+- [x] T005 Criar projeto webapi `src/CatalogoFilmes.API` (Controllers) referenciando Application e Infrastructure, com `Microsoft.AspNetCore.OpenApi` e `Properties/launchSettings.json` na porta 5080
+- [x] T006 Criar projeto de testes `tests/CatalogoFilmes.Tests` (xUnit + `Microsoft.AspNetCore.Mvc.Testing`) referenciando a API
+- [x] T007 Adicionar todos os projetos à solução e confirmar `dotnet build`
 
 ---
 
@@ -91,9 +91,9 @@ description: "Task list for Catálogo de Filmes"
 ## Phase 7: Polish
 
 - [x] T029 [P] Documentar endpoints com `ProducesResponseType` para o OpenAPI refletir 200/201/204/400/404/409
-- [ ] T030 [P] Escrever `README.md` com pré-requisitos, build, testes, execução e endpoints
-- [ ] T031 [P] Escrever `respostas.md` com as questões teóricas, dificuldades, correções e conclusão
-- [ ] T032 Executar `dotnet build` e `dotnet test` e validar o quickstart
+- [x] T030 [P] Escrever `README.md` com pré-requisitos, build, testes, execução e endpoints
+- [x] T031 [P] Escrever `respostas.md` com as questões teóricas, dificuldades, correções e conclusão
+- [x] T032 Executar `dotnet build` e `dotnet test` e validar o quickstart
 
 ## Dependencies & Execution Order
 
