@@ -8,6 +8,14 @@
 
 **Input**: User description: "Desenvolva um sistema de gerenciamento de filmes de um catálogo. Considere todos os atributos, operações e regras de negócio da seção 3 do enunciado (entidade Filme com Id, Titulo, Diretor, AnoLancamento e Disponivel; cadastrar, listar, consultar por identificador, atualizar e excluir). Defina requisitos funcionais, histórias de usuário e critérios de aceitação. Não inclua avaliações, usuários ou autenticação."
 
+## Clarifications
+
+### Session 2026-12-10
+
+- Q: Espaços no início/fim de Titulo e Diretor devem ser removidos? → A: Sim. São removidos antes de gravar e antes da comparação de duplicidade.
+- Q: Qual o valor padrão de `Disponivel` quando omitido no cadastro ou na atualização? → A: `true` (filme disponível).
+- Q: Corpo da atualização com `Id` diferente do da rota? → A: O `Id` vem somente da rota; os DTOs de entrada não possuem `Id`, então qualquer `Id` no corpo é ignorado e o identificador nunca muda.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Cadastrar filme (Priority: P1)
@@ -92,9 +100,9 @@ Como gestor do catálogo, quero excluir um filme que não faz mais parte do cat�
 
 ### Edge Cases
 
-- Título ou diretor com espaços no início/fim: [NEEDS CLARIFICATION: os espaços devem ser removidos antes de gravar e de comparar duplicidade?]
-- Campo `Disponivel` omitido no cadastro: [NEEDS CLARIFICATION: qual o valor padrão?]
-- Corpo da atualização contendo um `Id` diferente do da rota: [NEEDS CLARIFICATION: rejeitar ou ignorar?]
+- Título ou diretor com espaços no início/fim: os espaços são removidos antes de gravar e de comparar duplicidade (" Matrix " e "matrix" são o mesmo título).
+- Campo `Disponivel` omitido: assume `true`.
+- Corpo da atualização contendo um `Id`: ignorado; vale apenas o `Id` da rota.
 - Ano de lançamento igual ao ano atual: aceito (limite inclusivo).
 - Requisições simultâneas de cadastro: os dados não podem ser corrompidos e os `Id` não podem se repetir.
 - Corpo da requisição ausente ou com JSON malformado: 400 Bad Request.
@@ -105,12 +113,13 @@ Como gestor do catálogo, quero excluir um filme que não faz mais parte do cat�
 
 - **FR-001**: O sistema MUST permitir cadastrar um filme com Titulo, Diretor, AnoLancamento e Disponivel.
 - **FR-002**: O sistema MUST gerar automaticamente um `Id` inteiro único e sequencial para cada filme cadastrado.
-- **FR-003**: O sistema MUST impedir a alteração do `Id` de um filme existente.
+- **FR-003**: O sistema MUST impedir a alteração do `Id` de um filme existente; o `Id` é lido apenas da rota e não faz parte dos dados de entrada.
 - **FR-004**: O sistema MUST permitir listar todos os filmes; sem registros, retorna lista vazia com 200.
 - **FR-005**: O sistema MUST permitir consultar um filme pelo `Id`.
 - **FR-006**: O sistema MUST permitir atualizar Titulo, Diretor, AnoLancamento e Disponivel de um filme existente.
 - **FR-007**: O sistema MUST permitir excluir um filme pelo `Id`.
-- **FR-008**: O sistema MUST rejeitar com 400 Titulo ou Diretor ausente, vazio ou composto apenas por espaços.
+- **FR-008**: O sistema MUST rejeitar com 400 Titulo ou Diretor ausente, vazio ou composto apenas por espaços, e MUST remover espaços do início e do fim antes de gravar.
+- **FR-015**: Quando `Disponivel` não for informado, o sistema MUST assumir `true`.
 - **FR-009**: O sistema MUST rejeitar com 400 AnoLancamento menor ou igual a zero ou maior que o ano corrente.
 - **FR-010**: O sistema MUST rejeitar com 409 cadastro ou atualização que resulte em dois filmes com o mesmo Titulo e Diretor, comparados sem diferenciar maiúsculas e minúsculas.
 - **FR-011**: O sistema MUST responder 404 para consulta, atualização ou exclusão de `Id` inexistente.
